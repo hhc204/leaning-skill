@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript 基础知识练习</title>
+    <style>
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+            padding: 20px;
+            background-color: #f5f7fa;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .note {
+            color: #666;
+            background: #f0f8ff;
+            padding: 10px;
+            border-left: 4px solid #4285f4;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>JavaScript 基础知识练习</h1>
+        <div class="note">
+            💡 提示：按 F12 打开浏览器「控制台」查看运行结果
+        </div>
+    </div>
+
+    <script>
+        // ======================================
+        // 1. 变量的定义（var / let / const）
+        // ======================================
+        console.log("===== 1. 变量的定义 =====");
+        // 全局/函数作用域（不推荐）
+        var oldVar = "我是用 var 定义的变量";
+        // 块级作用域，可修改（推荐）
+        let userName = "小明";
+        // 常量，不可修改
+        const birthYear = 2005;
+
+        console.log(oldVar);
+        console.log("用户名：", userName);
+        console.log("出生年份：", birthYear);
+
+        // 尝试修改 let 变量
+        userName = "小红";
+        console.log("修改后用户名：", userName);
+
+
+        // ======================================
+        // 2. 变量类型（基本类型 + 引用类型）
+        // ======================================
+        console.log("\n===== 2. 变量类型 =====");
+        // 字符串
+        let strType = "Hello JavaScript";
+        // 数字（整数/浮点数）
+        let numType = 100;
+        let floatType = 3.14;
+        // 布尔
+        let boolType = true;
+        // null
+        let nullType = null;
+        // undefined
+        let undefinedType;
+        // 数组（引用类型）
+        let arrType = [1, 2, 3, "apple"];
+        // 对象（引用类型）
+        let objType = {
+            name: "小明",
+            age: 20,
+            isStudent: true
+        };
+
+        console.log("字符串类型：", strType, "类型：", typeof strType);
+        console.log("数字类型：", numType, "类型：", typeof numType);
+        console.log("浮点数：", floatType, "类型：", typeof floatType);
+        console.log("布尔类型：", boolType, "类型：", typeof boolType);
+        console.log("null 类型：", nullType, "类型：", typeof nullType);
+        console.log("undefined 类型：", undefinedType, "类型：", typeof undefinedType);
+        console.log("数组：", arrType, "类型：", typeof arrType);
+        console.log("对象：", objType, "类型：", typeof objType);
+
+
+        // ======================================
+        // 3. 表达式与运算
+        // ======================================
+        console.log("\n===== 3. 表达式与运算 =====");
+        let a = 10;
+        let b = 3;
+
+        // 算术运算
+        console.log("a + b =", a + b);
+        console.log("a - b =", a - b);
+        console.log("a * b =", a * b);
+        console.log("a / b =", a / b);
+        console.log("a % b =", a % b); // 取余
+
+        // 比较运算
+        console.log("a > b：", a > b);
+        console.log("a === b：", a === b); // 严格相等（值+类型）
+        console.log("a == '10'：", a == '10'); // 宽松相等（只比值）
+
+        // 逻辑运算
+        let isAdult = true;
+        let hasCard = false;
+        console.log("&& 运算：", isAdult && hasCard); // 且
+        console.log("|| 运算：", isAdult || hasCard); // 或
+        console.log("! 运算：", !isAdult); // 非
+
+        // 字符串拼接
+        let fullInfo = "我叫" + userName + "，今年" + (2025 - birthYear) + "岁";
+        console.log(fullInfo);
+
+
+        // ======================================
+        // 4. 流程控制（分支 + 循环）
+        // ======================================
+        console.log("\n===== 4. 流程控制 =====");
+        let age = 20;
+
+        // if-else 分支
+        if (age >= 18) {
+            console.log("if 判断：已成年");
+        } else if (age >= 12) {
+            console.log("if 判断：青少年");
+        } else {
+            console.log("if 判断：儿童");
+        }
+
+        // switch 分支
+        let day = 3;
+        switch (day) {
+            case 1:
+                console.log("switch：今天是周一");
+                break;
+            case 2:
+                console.log("switch：今天是周二");
+                break;
+            case 3:
+                console.log("switch：今天是周三");
+                break;
+            default:
+                console.log("switch：未知日期");
+        }
+
+        // for 循环
+        console.log("for 循环 1~5：");
+        for (let i = 1; i <= 5; i++) {
+            console.log("i =", i);
+        }
+
+        // while 循环
+        console.log("while 循环 0~2：");
+        let count = 0;
+        while (count < 3) {
+            console.log("count =", count);
+            count++;
+        }
+
+
+        // ======================================
+        // 5. 函数（定义 + 调用）
+        // ======================================
+        console.log("\n===== 5. 函数 =====");
+
+        // 普通函数：两数相加
+        function add(x, y) {
+            return x + y;
+        }
+        console.log("add(5, 8) =", add(5, 8));
+
+        // 带判断的函数：判断是否成年
+        function checkAge(age) {
+            if (age >= 18) {
+                return "成年";
+            } else {
+                return "未成年";
+            }
+        }
+        console.log("年龄17：", checkAge(17));
+        console.log("年龄20：", checkAge(20));
+
+        // 匿名函数（函数表达式）：求平方
+        const square = function (n) {
+            return n * n;
+        };
+        console.log("square(6) =", square(6));
+
+        // 箭头函数：两数相乘
+        const multiply = (x, y) => x * y;
+        console.log("multiply(4, 7) =", multiply(4, 7));
+
+
+        // ======================================
+        // 页面交互提示
+        // ======================================
+        console.log("\n✅ 所有 JS 基础练习代码已运行完成！");
+        alert("JavaScript 基础知识练习运行成功！\n请打开浏览器控制台（F12）查看详细结果");
+    </script>
+</body>
+</html>
